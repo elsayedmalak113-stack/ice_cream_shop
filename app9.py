@@ -1,0 +1,47 @@
+import pandas as pd
+import streamlit as st 
+
+
+st.set_page_config(page_title="My Data Quest", layout="wide")
+
+st.subheader("Does higher temperature lead to more icecream being sold?")
+st.caption("By Malak · Dataset: Ice Cream Shop")
+@st.cache_data
+def load_data():
+    return pd.read_csv("ice_cream_shop.csv")
+df = load_data()
+
+with st.expander("Peek at the raw data"):
+    st.dataframe(df.head(366))
+    st.write("Missing values:", df.isna().sum())
+
+clean = df.copy()
+clean["date"] = pd.to_datetime(clean["date"])
+clean = clean.drop_duplicates()
+
+st.header("What I cleaned")
+st.write("I changed the date column into a date format and removed duplicate rows.")
+
+st.header("What the data shows")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.subheader("Ice Cream Sales by Month")
+    monthly_ice = clean.groupby("month")["ice_creams_sold"].sum()
+    st.bar_chart(monthly_ice)
+
+with col2:
+    st.subheader("Hot Drink Sales by Month")
+    monthly_hot = clean.groupby("month")["hot_drinks_sold"].sum()
+    st.dataframe(monthly_hot)
+
+st.subheader("Temperature and Ice Cream Sales")
+st.scatter_chart(clean, x="temperature_c", y="ice_creams_sold")
+
+st.header("The answer")
+correlation = clean["temperature_c"].corr(clean["ice_creams_sold"])
+
+st.success(f"The correlation between temperature and ice cream sales is {correlation:.2f}.This shows that warmer temperatures lead to higher ice cream sales.")
+
+
