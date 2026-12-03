@@ -24,6 +24,13 @@ st.write("I changed the date column into a date format and removed duplicate row
 
 st.header("What the data shows")
 
+st.subheader("Ice Cream Sales: Weekdays vs Weekends")
+
+weekend_sales = clean.groupby("is_weekend")["ice_creams_sold"].mean()
+
+weekend_sales.index = ["Weekdays", "Weekends"]
+
+st.line_chart(weekend_sales)
 col1, col2 = st.columns(2)
 
 with col1:
