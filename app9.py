@@ -1,11 +1,14 @@
 import pandas as pd
 import streamlit as st 
-
+import os
 
 st.set_page_config(page_title="My Data Quest", layout="wide")
 
 st.subheader("Does higher temperature lead to more icecream being sold?")
 st.caption("By Malak · Dataset: Ice Cream Shop")
+
+st.write("Files available:", os.listdir())
+
 @st.cache_data
 def load_data():
     return pd.read_csv("ice_cream_shop.csv")
