@@ -24,6 +24,20 @@ st.write("I changed the date column into a date format and removed duplicate row
 
 st.header("What the data shows")
 
+col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+    st.image("Screenshot 2026-12-04 220238.png", width=100, caption="Strawberry Ice Cream")
+
+with col2:
+    st.image("cchocolater.png", width=100, caption="Chocolate Ice Cream")
+
+with col3:
+    st.image("Screenshot 2026-12-04 220306.png", width=100, caption="Vanilla Ice Cream")
+
+with col4:
+    st.image("tteea.jpg", width=200, caption="Hot Drink")
+    
 st.subheader("Ice Cream Sales: Weekdays vs Weekends")
 
 weekend_sales = clean.groupby("is_weekend")["ice_creams_sold"].mean()
