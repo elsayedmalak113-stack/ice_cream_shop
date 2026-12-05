@@ -3,8 +3,12 @@ import streamlit as st
 
 st.set_page_config(page_title="My Data Quest", layout="wide")
 
-st.subheader("Does higher temperature lead to more icecream being sold?")
+st.markdown(
+    "<h1 style='color: #800020; font-family:Comic Sans MS; font-weight: 700; text-align: center;'>Does Higher Temperature Lead To More Ice Cream Being Sold?</h1>",
+    unsafe_allow_html=True
+)
 st.caption("By Malak · Dataset: Ice Cream Shop")
+
 
 @st.cache_data
 def load_data():
@@ -15,14 +19,21 @@ with st.expander("Peek at the raw data"):
     st.dataframe(df.head(366))
     st.write("Missing values:", df.isna().sum())
 
+
+
 clean = df.copy()
 clean["date"] = pd.to_datetime(clean["date"])
 clean = clean.drop_duplicates()
 
-st.header("What I cleaned")
+st.markdown(
+    "<h3 style='font-family: Comic Sans MS; '>What I cleaned</h3>",
+    unsafe_allow_html=True)
 st.write("I changed the date column into a date format and removed duplicate rows.")
 
-st.header("What the data shows")
+st.markdown(
+    "<h3 style='font-family: Comic Sans MS; '>What my data shows</h3>",
+    unsafe_allow_html=True)
+
 
 col1, col2, col3, col4 = st.columns(4)
 
@@ -37,32 +48,48 @@ with col3:
 
 with col4:
     st.image("tteea.jpg", width=200, caption="Hot Drink")
-    
-st.subheader("Ice Cream Sales: Weekdays vs Weekends")
 
+
+st.markdown(
+    "<h3 style='font-family: Comic Sans MS; '>Ice Cream Sales: Weekdays vs Weekends</h3>",
+    unsafe_allow_html=True)
 weekend_sales = clean.groupby("is_weekend")["ice_creams_sold"].mean()
 
 weekend_sales.index = ["Weekdays", "Weekends"]
 
 st.line_chart(weekend_sales)
+
 col1, col2 = st.columns(2)
 
 with col1:
-    st.subheader("Ice Cream Sales by Month")
+    st.markdown(
+    "<h3 style='font-family: Comic Sans MS; '>Ice Cream Sales by Month</h3>",
+    unsafe_allow_html=True)
     monthly_ice = clean.groupby("month")["ice_creams_sold"].sum()
     st.bar_chart(monthly_ice)
 
 with col2:
-    st.subheader("Hot Drink Sales by Month")
+    st.markdown(
+    "<h3 style='font-family: Comic Sans MS; '>Hot Drink Sales by Month</h3>",
+    unsafe_allow_html=True)
     monthly_hot = clean.groupby("month")["hot_drinks_sold"].sum()
     st.dataframe(monthly_hot)
 
-st.subheader("Temperature and Ice Cream Sales")
+st.markdown(
+    "<h3 style='font-family: Comic Sans MS; '>Temperature and Ice Cream Sales</h3>",
+    unsafe_allow_html=True)
 st.scatter_chart(clean, x="temperature_c", y="ice_creams_sold")
 
-st.header("The answer")
+st.markdown(
+    "<h3 style='font-family: Comic Sans MS; '>The answer</h3>",
+    unsafe_allow_html=True)
 correlation = clean["temperature_c"].corr(clean["ice_creams_sold"])
 
 st.success(f"The correlation between temperature and ice cream sales is {correlation:.2f}.This shows that warmer temperatures lead to higher ice cream sales.")
+
+
+
+
+
 
 
